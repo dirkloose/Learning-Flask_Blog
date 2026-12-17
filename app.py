@@ -20,6 +20,7 @@ def save_posts(posts):
     """Write all posts to the JSON file."""
     with POSTS_FILE.open("w", encoding="utf-8") as f:
         json.dump(posts, f, indent=4, ensure_ascii=False)
+        f.write("\n")
 
 
 @app.route('/')
