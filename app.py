@@ -76,5 +76,18 @@ def update(post_id):
     return render_template('update.html', post=post)
 
 
+@app.route('/like/<int:id>')
+def like(id):
+    blog_posts = load_posts()
+    post = find_post(blog_posts, id)
+    if post is None:
+        abort(404)
+
+    post["likes"] = post.get("likes", 0) + 1
+    save_posts(blog_posts)
+    # Jump back to the liked post instead of the top of the page
+    return redirect(url_for('index', _anchor=f"post-{id}"))
+
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8080, debug=True)

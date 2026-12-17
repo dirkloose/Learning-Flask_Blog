@@ -118,3 +118,16 @@ nav a.active {
     background-color: #4F4F4F;
     color: #FFF;
 }
+
+.like-button {
+    padding: 6px 14px;
+    color: #C2185B;
+    border: 1px solid #C2185B;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.like-button:hover {
+    background-color: #C2185B;
+    color: #FFF;
+}

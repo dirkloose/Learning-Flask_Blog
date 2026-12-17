@@ -8,6 +8,7 @@
         <p><em>Written by {{ post.author }}</em></p>
         <p>{{ post.content }}</p>
         <div class="post-actions">
+            <a href="{{ url_for('like', id=post.id) }}" class="like-button">♥ Like ({{ post.likes or 0 }})</a>
             <a href="{{ url_for('update', post_id=post.id) }}" class="edit-button">Edit</a>
             <form action="{{ url_for('delete', post_id=post.id) }}" method="POST"
                   onsubmit="return confirm('Delete this post?');">
