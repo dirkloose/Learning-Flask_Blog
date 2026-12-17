@@ -33,13 +33,30 @@ uv sync
 uv run app.py
 ```
 
-Der Blog läuft dann unter http://localhost:8080 im Debug-Modus, Änderungen am Code werden automatisch neu geladen.
+Der Blog läuft dann unter http://localhost:5000 im Debug-Modus, Änderungen am Code werden automatisch neu geladen.
 
-Alternativ mit dem Flask-Befehl (Standard-Port 5000):
+Einen anderen Port wählst du über die Umgebungsvariable `PORT`:
+
+```bash
+PORT=8080 uv run app.py
+```
+
+Das ist auf macOS oft nötig, weil dort der AirPlay-Empfänger Port 5000 belegt.
+
+Alternativ mit dem Flask-Befehl:
 
 ```bash
 uv run flask --app app run --debug
 ```
+
+### In Codio
+
+```bash
+pip install flask
+python3 app.py
+```
+
+Danach die App über den Button „Open Flask Application“ öffnen. Codio erwartet Port 5000, deshalb dort `PORT` nicht setzen.
 
 ## Projektstruktur
 

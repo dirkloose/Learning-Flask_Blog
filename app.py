@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from flask import Flask, abort, render_template, redirect, request, url_for
@@ -90,4 +91,7 @@ def like(id):
 
 
 if __name__ == '__main__':
-    app.run(host="0.0.0.0", port=8080, debug=True)
+    # Port 5000 is the Flask default and what Codio expects.
+    # Override it locally with e.g. PORT=8080 (macOS often uses 5000 for AirPlay).
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=True)
