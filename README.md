@@ -35,13 +35,23 @@ uv run app.py
 
 Der Blog läuft dann unter http://localhost:5000 im Debug-Modus, Änderungen am Code werden automatisch neu geladen.
 
-Einen anderen Port wählst du über die Umgebungsvariable `PORT`:
+Einen anderen Port wählst du über die Umgebungsvariable `PORT`. Das ist auf macOS oft nötig, weil dort der AirPlay-Empfänger Port 5000 belegt.
+
+Am einfachsten legst du dafür eine Datei `.env` im Projektordner an (sie ist in `.gitignore` und landet nicht im Repo):
 
 ```bash
-PORT=8080 uv run app.py
+PORT=8080
 ```
 
-Das ist auf macOS oft nötig, weil dort der AirPlay-Empfänger Port 5000 belegt.
+und startest mit:
+
+```bash
+uv run --env-file .env app.py
+```
+
+Damit du `--env-file` nicht jedes Mal angeben musst, kannst du `export UV_ENV_FILE=.env` in deine `~/.zshrc` eintragen. Ohne `.env` geht es auch einmalig mit `PORT=8080 uv run app.py`.
+
+In PyCharm trägst du die Datei in der Run-Konfiguration ein: **Edit Configurations…** → **Paths to ".env" files** → `.env` auswählen. Danach nutzt jeder Run und Debug den Port aus `.env`.
 
 Alternativ mit dem Flask-Befehl:
 
