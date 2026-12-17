@@ -121,13 +121,25 @@ nav a.active {
 
 .like-button {
     padding: 6px 14px;
-    color: #C2185B;
-    border: 1px solid #C2185B;
+    color: #1565C0;
+    border: 1px solid #1565C0;
     border-radius: 4px;
     text-decoration: none;
 }
 
 .like-button:hover {
-    background-color: #C2185B;
+    background-color: #1565C0;
     color: #FFF;
+}
+
+/* Buttons with an icon in front of the text */
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.2;
+}
+
+.icon {
+    flex-shrink: 0;
 }

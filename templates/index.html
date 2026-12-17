@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "_icons.html" import icon %}
 
 {% block content %}
 <h1>Welcome to My Flask Blog!</h1>
@@ -8,11 +9,17 @@
         <p><em>Written by {{ post.author }}</em></p>
         <p>{{ post.content }}</p>
         <div class="post-actions">
-            <a href="{{ url_for('like', id=post.id) }}" class="like-button">♥ Like ({{ post.likes or 0 }})</a>
-            <a href="{{ url_for('update', post_id=post.id) }}" class="edit-button">Edit</a>
+            <a href="{{ url_for('like', id=post.id) }}" class="icon-button like-button">
+                {{ icon('like') }} Like ({{ post.likes or 0 }})
+            </a>
+            <a href="{{ url_for('update', post_id=post.id) }}" class="icon-button edit-button">
+                {{ icon('edit') }} Edit
+            </a>
             <form action="{{ url_for('delete', post_id=post.id) }}" method="POST"
                   onsubmit="return confirm('Delete this post?');">
-                <button type="submit" class="delete-button">Delete</button>
+                <button type="submit" class="icon-button delete-button">
+                    {{ icon('delete') }} Delete
+                </button>
             </form>
         </div>
     </div>
