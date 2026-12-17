@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from flask import Flask, render_template, redirect, request, url_for
+from flask import Flask, abort, render_template, redirect, request, url_for
 
 app = Flask(__name__)
 
@@ -41,6 +41,16 @@ def add():
         save_posts(blog_posts)
         return redirect(url_for('index'))
     return render_template('add.html')
+
+
+@app.route('/delete/<int:post_id>', methods=['POST'])
+def delete(post_id):
+    blog_posts = load_posts()
+    remaining = [post for post in blog_posts if post["id"] != post_id]
+    if len(remaining) == len(blog_posts):
+        abort(404)
+    save_posts(remaining)
+    return redirect(url_for('index'))
 
 
 if __name__ == '__main__':
