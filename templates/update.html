@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}Update Post - {% endblock %}
+
+{% block content %}
+<h1>Update Post</h1>
+{% with action=url_for('update', post_id=post.id), submit_label='Save Changes' %}
+    {% include "_post_form.html" %}
+{% endwith %}
+{% endblock %}

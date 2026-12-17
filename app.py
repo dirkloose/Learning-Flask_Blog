@@ -23,6 +23,11 @@ def save_posts(posts):
         f.write("\n")
 
 
+def find_post(posts, post_id):
+    """Return the post with the given id, or None if there is none."""
+    return next((post for post in posts if post["id"] == post_id), None)
+
+
 @app.route('/')
 def index():
     return render_template('index.html', posts=load_posts())
@@ -52,6 +57,23 @@ def delete(post_id):
         abort(404)
     save_posts(remaining)
     return redirect(url_for('index'))
+
+
+@app.route('/update/<int:post_id>', methods=['GET', 'POST'])
+def update(post_id):
+    blog_posts = load_posts()
+    post = find_post(blog_posts, post_id)
+    if post is None:
+        abort(404)
+
+    if request.method == 'POST':
+        post["author"] = request.form["author"].strip()
+        post["title"] = request.form["title"].strip()
+        post["content"] = request.form["content"].strip()
+        save_posts(blog_posts)
+        return redirect(url_for('index'))
+
+    return render_template('update.html', post=post)
 
 
 if __name__ == '__main__':

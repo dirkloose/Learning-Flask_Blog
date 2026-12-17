@@ -99,3 +99,22 @@ nav a.active {
     background-color: #B3261E;
     color: #FFF;
 }
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit-button {
+    padding: 6px 14px;
+    color: #4F4F4F;
+    border: 1px solid #4F4F4F;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.edit-button:hover {
+    background-color: #4F4F4F;
+    color: #FFF;
+}
