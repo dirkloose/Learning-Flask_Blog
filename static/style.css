@@ -143,3 +143,8 @@ nav a.active {
 .icon {
     flex-shrink: 0;
 }
+
+.post-form input::placeholder,
+.post-form textarea::placeholder {
+    color: #999;
+}
